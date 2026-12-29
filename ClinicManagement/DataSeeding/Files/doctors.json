@@ -1,0 +1,42 @@
+[
+  {
+    "fullName": "Mona Adel",
+    "email": "mona.adel@medicare.com",
+    "phone": "01000000001",
+    "title": "Consultant",
+    "yearsOfExperience": 12,
+    "clinicId": 1
+  },
+  {
+    "fullName": "Karim Fathy",
+    "email": "karim.fathy@medicare.com",
+    "phone": "01000000002",
+    "title": "Specialist",
+    "yearsOfExperience": 7,
+    "clinicId": 1
+  },
+  {
+    "fullName": "Hana Said",
+    "email": "hana.said@medicare.com",
+    "phone": "01000000003",
+    "title": "Resident",
+    "yearsOfExperience": 2,
+    "clinicId": 2
+  },
+  {
+    "fullName": "Omar Nabil",
+    "email": "omar.nabil@medicare.com",
+    "phone": "01000000004",
+    "title": "Consultant",
+    "yearsOfExperience": 15,
+    "clinicId": 3
+  },
+  {
+    "fullName": "Salma Youssef",
+    "email": "salma.youssef@medicare.com",
+    "phone": "01000000005",
+    "title": "Specialist",
+    "yearsOfExperience": 6,
+    "clinicId": 4
+  }
+]

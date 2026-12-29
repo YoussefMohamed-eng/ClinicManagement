@@ -19,6 +19,18 @@ namespace ClinicManagement.DataSeeding
             if (dbContext.ChangeTracker.HasChanges())
                 await dbContext.SaveChangesAsync(ct);
 
+           
+            if (!await dbContext.Doctors.AnyAsync(ct))
+            {
+                var clinicIds = await dbContext.Clinics.Select(c => c.Id).ToListAsync(ct);
+                var doctors = LoadFromJson<Doctor>(filesPath, "doctors.json")
+                    .Where(d => clinicIds.Contains(d.ClinicId))
+                    .ToList();
+                dbContext.Doctors.AddRange(doctors);
+                await dbContext.SaveChangesAsync(ct);
+                logger.LogInformation($"Seeded {doctors.Count} doctors");
+            }
+
         }
         private static List<T> LoadFromJson<T>(string folder , string fileName)
         {

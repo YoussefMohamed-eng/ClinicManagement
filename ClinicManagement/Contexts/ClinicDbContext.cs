@@ -19,6 +19,7 @@ namespace ClinicManagement.Contexts
 
         #region DbSets
         public DbSet<Clinic> Clinics  { get; set; }
+        public DbSet<Doctor> Doctors { get; set; }
         #endregion
     }
 }
