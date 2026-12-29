@@ -17,9 +17,16 @@ namespace ClinicManagement.Services.Classes
             _clinicRepository = clinicRepository;
           _mapper = mapper;
         }
-        public Task<bool> ChangeStatusAsync(int id, UpdateClinicStatusDto dto, CancellationToken ct = default)
+        public async Task<bool> ChangeStatusAsync(int id, UpdateClinicStatusDto dto, CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            var clinic = await _clinicRepository.GetByIdAsync(id, ct);
+            if (clinic is null) return false;
+
+
+            clinic.ISActive = dto.ISActive;
+            await _clinicRepository.UpdateAsync(clinic, ct);
+            return true;
+
         }
 
         public async Task<ClinicDto> CreateAsync(CreateClinicDto dto, CancellationToken ct = default)
@@ -30,11 +37,14 @@ namespace ClinicManagement.Services.Classes
             return _mapper.Map<ClinicDto>(clinic);
         }
 
-        public Task<bool> DeleteAsync(int id, CancellationToken ct = default)
+        public async Task<bool> DeleteAsync(int id, CancellationToken ct = default)
         {
             var clinic = await _clinicRepository.GetByIdAsync(id, ct);
             if (clinic is null) return false;
 
+
+            var result = await _clinicRepository.DeleteAsync(clinic, ct) > 0;
+                return result;
         }
 
         public async Task<IEnumerable<ClinicDto>> GetAllAsync(CancellationToken ct = default)
